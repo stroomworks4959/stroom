@@ -173,7 +173,7 @@ public class UiConfig extends AbstractConfig implements IsStroomConfig {
     private final int maxEditorCompletionEntries;
 
     public UiConfig() {
-        welcomeHtml = "<h1>About Stroom</h1><p>Stroom is designed to receive data from multiple systems.</p>";
+        welcomeHtml = "<!--WELCOME-->";
         aboutHtml = "<h1>About Stroom</h1><p>Stroom is designed to receive data from multiple systems.</p>";
         maintenanceMessage = null;
         authErrorMessage = null;
