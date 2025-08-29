@@ -64,11 +64,11 @@ public class WelcomeViewImpl extends ViewImpl implements WelcomeView {
             HtmlBuilder builder = new HtmlBuilder();
 
             String[][] data = {
-                    {"Service0", "Operation0", "0", "1200"},
-                    {"Service1", "Operation1", "500", "200"},
-                    {"Service2", "Operation2", "400", "300"},
-                    {"Service3", "Operation3", "800", "300"},
-                    {"Service4", "Operation4", "300", "100"}
+                    {"Service0", "Operation0", "0", "1200", "Service0 Operation0, the first operation"},
+                    {"Service1", "Operation1", "500", "200", "Service1 Operation1, the second operation"},
+                    {"Service2", "Operation2", "400", "300", "Service2 Operation2, the third operation"},
+                    {"Service3", "Operation3", "800", "300", "Service3 Operation3, the fourth operation"},
+                    {"Service4", "Operation4", "300", "100", "Service4 Operation4, the fifth operation"}
             };
 
             java.util.Arrays.sort(data, java.util.Comparator.comparingInt(a -> Integer.parseInt(a[2])));
@@ -81,7 +81,7 @@ public class WelcomeViewImpl extends ViewImpl implements WelcomeView {
             double chartWidth = 1000.0;
             double barHeight = 0.04 * chartWidth;
             double barPadding = 12;
-            int extraRows = 1; // Add one extra row visually
+            int extraRows = 1;
             double chartHeight = (numRows + extraRows) * barHeight + (numRows + extraRows - 1) * barPadding + 0.12 * chartWidth;
             double chartPx = chartWidth;
             double chartPadding = 20;
@@ -108,10 +108,18 @@ public class WelcomeViewImpl extends ViewImpl implements WelcomeView {
 
             builder.appendTrustedString(
                     "<div style=\"max-width:100%; overflow-x:auto;\">" +
-                    "<div style=\"background:#181818; border:0.1vw solid #555; border-radius:0.5vw; padding:1vw; max-width:100%;\">"
+                    "<div style=\"background:#181818; border:0.1vw solid #555; border-radius:0.5vw; padding:1vw; max-width:100%; position:relative;\">"
             );
 
-            builder.appendTrustedString("<svg width=\"100%\" height=\"" + chartHeight + "\" viewBox=\"0 0 " + width + " " + chartHeight + "\">");
+            // CSS for hover highlight and dimming
+            builder.appendTrustedString(
+                    "<style>"
+                    + ".gantt-bars:hover .gantt-bar { opacity: 0.3; transition: opacity 0.2s; }"
+                    + ".gantt-bar:hover { opacity: 1 !important; }"
+                    + "</style>"
+            );
+
+            builder.appendTrustedString("<svg class=\"gantt-bars\" width=\"100%\" height=\"" + chartHeight + "\" viewBox=\"0 0 " + width + " " + chartHeight + "\">");
 
             int interval = 200;
             double y1 = 0.01 * chartHeight + 0.03 * chartHeight;
@@ -136,11 +144,12 @@ public class WelcomeViewImpl extends ViewImpl implements WelcomeView {
                     scaledWidth = (chartPx - 2 * chartPadding) - scaledStart;
                 }
 
-                // bar
+                // bar with SVG <title> for tooltip
                 builder.appendTrustedString(
-                        "<rect x=\"" + (marginLeft + chartPadding + scaledStart) + "\" y=\"" + y +
+                        "<rect class=\"gantt-bar\" x=\"" + (marginLeft + chartPadding + scaledStart) + "\" y=\"" + y +
                         "\" width=\"" + scaledWidth + "\" height=\"" + (barHeight - 0.005 * chartWidth) +
                         "\" rx=\"0.3vw\" fill=\"" + barColor + "\"/>"
+                        + "<title>" + escapeHtml(data[i][1]) + ": " + escapeHtml(data[i][4]) + "</title>"
                 );
 
                 // y-axis label
@@ -148,16 +157,23 @@ public class WelcomeViewImpl extends ViewImpl implements WelcomeView {
                         "<text x=\"" + (labelAreaWidth - 5) + "\" y=\"" + (y + barHeight / 2) +
                         "\" font-size=\"0.9vw\" fill=\"#ccc\" dominant-baseline=\"middle\" text-anchor=\"end\" " +
                         "style=\"font-family:monospace; letter-spacing:0.05em;\">" +
-                        data[i][0] + ": " + data[i][1] + "</text>"
+                        escapeHtml(data[i][0]) + ": " + escapeHtml(data[i][1]) + "</text>"
                 );
             }
             builder.appendTrustedString("</svg>");
             builder.appendTrustedString("</div></div>");
             builder.appendTrustedString("</div>");
+
             html.getElement().setInnerHTML(builder.toSafeHtml().asString());
         } else {
             html.getElement().setInnerHTML(h);
         }
+    }
+
+    // Utility to escape HTML for SVG <title> and text
+    private String escapeHtml(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
     }
 
     @Override
