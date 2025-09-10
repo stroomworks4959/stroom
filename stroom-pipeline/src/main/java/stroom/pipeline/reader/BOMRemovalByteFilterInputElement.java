@@ -24,7 +24,7 @@ import stroom.svg.shared.SvgImage;
 import java.io.InputStream;
 
 @ConfigurableElement(
-        type = "BOMRemovalFilterInput",
+        type = "BOMRemovalByteFilterInput",
         description = """
                 Removes the Byte Order Mark (if present) from the stream.""",
         category = Category.READER,
@@ -34,13 +34,13 @@ import java.io.InputStream;
                 PipelineElementType.ROLE_MUTATOR,
                 PipelineElementType.VISABILITY_STEPPING},
         icon = SvgImage.PIPELINE_STREAM)
-public class BOMRemovalFilterInputElement extends AbstractInputElement {
+public class BOMRemovalByteFilterInputElement extends AbstractInputElement {
 
-    private BOMRemovalInputStream bomRemovalInputStream;
+    private BOMRemovalByteInputStream bomRemovalInputStream;
 
     @Override
     protected InputStream insertFilter(final InputStream inputStream, final String encoding) {
-        bomRemovalInputStream = new BOMRemovalInputStream(inputStream, encoding);
+        bomRemovalInputStream = new BOMRemovalByteInputStream(inputStream, encoding);
         return bomRemovalInputStream;
     }
 }

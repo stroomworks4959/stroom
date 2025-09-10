@@ -21,7 +21,7 @@ import stroom.util.io.WrappedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-public class BOMRemovalInputStream extends WrappedInputStream {
+public class BOMRemovalByteInputStream extends WrappedInputStream {
     private static final String UTF_8 = "UTF-8";
     private static final String UTF_16LE = "UTF-16LE";
     private static final String UTF_16BE = "UTF-16BE";
@@ -37,7 +37,7 @@ public class BOMRemovalInputStream extends WrappedInputStream {
     private final byte[] bom;
     private int pos = 0;
 
-    public BOMRemovalInputStream(final InputStream inputStream, final String encoding) {
+    public BOMRemovalByteInputStream(final InputStream inputStream, final String encoding) {
         super(inputStream);
 
         if (encoding != null) {

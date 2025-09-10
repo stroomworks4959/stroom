@@ -23,7 +23,7 @@ public class CommonPipelineElementModule extends PipelineElementModule {
         bindElement(stroom.pipeline.source.SourceElement.class);
 
         // Readers
-        bindElement(stroom.pipeline.reader.BOMRemovalFilterInputElement.class);
+        bindElement(stroom.pipeline.reader.BOMRemovalByteFilterInputElement.class);
         bindElement(stroom.pipeline.reader.BadTextXMLFilterReaderElement.class);
         bindElement(stroom.pipeline.reader.FindReplaceFilterElement.class);
         bindElement(stroom.pipeline.reader.InvalidCharFilterReaderElement.class);

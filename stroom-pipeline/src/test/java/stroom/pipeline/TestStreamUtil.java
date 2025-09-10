@@ -17,7 +17,7 @@
 package stroom.pipeline;
 
 
-import stroom.pipeline.reader.BOMRemovalInputStream;
+import stroom.pipeline.reader.BOMRemovalByteInputStream;
 import stroom.test.common.StroomPipelineTestFileUtil;
 import stroom.test.common.util.test.StroomUnitTest;
 import stroom.util.io.StreamUtil;
@@ -67,7 +67,7 @@ class TestStreamUtil extends StroomUnitTest {
     private void test(final String resourceName, final String charsetName) throws IOException {
         // Test using byte buffer.
         InputStream inputStream = StroomPipelineTestFileUtil.getInputStream(resourceName);
-        BOMRemovalInputStream bomRemovalIS = new BOMRemovalInputStream(inputStream, charsetName);
+        BOMRemovalByteInputStream bomRemovalIS = new BOMRemovalByteInputStream(inputStream, charsetName);
 
         try {
             final Charset charset = Charset.forName(charsetName);
@@ -76,7 +76,7 @@ class TestStreamUtil extends StroomUnitTest {
 
             // Test reading single bytes.
             inputStream = StroomPipelineTestFileUtil.getInputStream(resourceName);
-            bomRemovalIS = new BOMRemovalInputStream(inputStream, charsetName);
+            bomRemovalIS = new BOMRemovalByteInputStream(inputStream, charsetName);
 
             final byte[] buffer = new byte[1024];
             int b = 0;

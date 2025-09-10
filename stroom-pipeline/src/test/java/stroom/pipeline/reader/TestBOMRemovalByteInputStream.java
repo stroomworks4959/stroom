@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 // TODO : Add test data
 @Disabled
-class TestBOMRemovalInputStream extends StroomUnitTest {
+class TestBOMRemovalByteInputStream extends StroomUnitTest {
 
     private static ZipResource bomBlank = new ZipResource("stroom/resource/server/BOM_BLANK");
     private static ZipResource bomContent = new ZipResource("stroom/resource/server/BOM_CONTENT");
@@ -72,6 +72,6 @@ class TestBOMRemovalInputStream extends StroomUnitTest {
                 new ZipArchiveInputStream(new ByteArrayInputStream(zipResource.getBytes()));
         zipInputStream.getNextEntry();
         return new LineNumberReader(new InputStreamReader(
-                new BOMRemovalInputStream(zipInputStream, StandardCharsets.UTF_8.toString()), StandardCharsets.UTF_8));
+                new BOMRemovalByteInputStream(zipInputStream, StandardCharsets.UTF_8.toString()), StandardCharsets.UTF_8));
     }
 }

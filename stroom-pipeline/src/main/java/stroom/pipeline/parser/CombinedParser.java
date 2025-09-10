@@ -34,7 +34,7 @@ import stroom.pipeline.factory.ConfigurableElement;
 import stroom.pipeline.factory.PipelineProperty;
 import stroom.pipeline.factory.PipelinePropertyDocRef;
 import stroom.pipeline.filter.DocFinder;
-import stroom.pipeline.reader.BOMRemovalInputStream;
+import stroom.pipeline.reader.BOMRemovalByteInputStream;
 import stroom.pipeline.reader.InvalidXmlCharFilter;
 import stroom.pipeline.reader.Xml10Chars;
 import stroom.pipeline.shared.TextConverterDoc;
@@ -258,7 +258,7 @@ public class CombinedParser extends AbstractParser implements SupportsCodeInject
         if (inputSource.getByteStream() != null) {
             // Put the BOM removal input stream in place so that any BOM
             // found is removed.
-            final BOMRemovalInputStream bris = new BOMRemovalInputStream(inputSource.getByteStream(), charsetName);
+            final BOMRemovalByteInputStream bris = new BOMRemovalByteInputStream(inputSource.getByteStream(), charsetName);
 
             Reader inputStreamReader = new InputStreamReader(bris, charsetName);
             if (fixInvalidChars) {
